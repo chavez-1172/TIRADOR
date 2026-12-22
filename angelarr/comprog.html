@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIRADOR - From Earth, For Earth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="tiradorlogo.jpg" alt="TIRADOR Logo" class="sidebar-logo-img" />
+      <p class="sidebar-tagline">FROM EARTH, FOR EARTH</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-target="home-view">Home</button>
+      <button class="nav-btn" data-target="recipes-view">Recipes</button>
+      <button class="nav-btn" data-target="filter-view">Filter</button>
+      <button class="nav-btn" data-target="create-view">Create</button>
+      <button class="nav-btn" data-target="about-view">About</button>
+    </nav>
+
+    <div class="badge-panel">
+      <div class="badge-header">
+        <span class="badge-icon" id="badge-icon">🌱</span>
+        <div>
+          <p class="badge-label">Current Badge</p>
+          <h4 id="badge-title">recycling beginner</h4>
+        </div>
+      </div>
+      <div class="badge-progress-bar">
+        <div class="badge-progress-fill" id="badge-progress-fill"></div>
+      </div>
+      <p class="badge-meta" id="badge-meta">0 / 5 dishes to next badge</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section id="home-view" class="view active">
+      <div class="hero-section">
+        <div class="carousel-container" id="hero-carousel">
+          <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1400&q=80');"></div>
+          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=80');"></div>
+          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=80');"></div>
+          <div class="carousel-overlay"></div>
+        </div>
+
+        <div class="hero-foreground">
+          <img src="tiradorlogo.jpg" alt="TIRADOR - From Earth, For Earth" class="hero-logo-img" />
+          <h1 class="site-title">TIRADOR</h1>
+          <p class="site-subtitle">
+            <strong>"tirador ng mga tira-tira"</strong> - From Earth, For Earth
+          </p>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+
+        <div class="scroll-indicator">Scroll Down</div>
+      </div>
+
+      <div class="home-intro-section">
+        <div class="intro-box">
+          <span class="sdg-pill">SDG 12: Responsible Consumption and Production</span>
+          <h2>Turn Kitchen Scraps Into Meals, Snacks, and Drinks</h2>
+          <p>
+            Food waste adds to landfill buildup and releases harmful gases as it rots. TIRADOR means <strong>"tirador ng mga tira-tira"</strong>, which is a Filipino way to say someone who rescues leftovers. Our platform helps home cooks turn fruit peels, vegetable stems, stale bread, and coffee grounds into simple recipes and share them with others.
+          </p>
+          <div class="cta-center">
+            <button class="primary-btn large-btn" id="hero-browse-btn">Browse recipes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipes-view" class="view">
+      <header class="view-header">
+        <h2>Upcycling Recipes</h2>
+        <p>Search by recipe name or scrap ingredient like banana peel, stale bread, pineapple core, or coffee grounds.</p>
+      </header>
+
+      <div class="controls-bar">
+        <input
+          type="text"
+          id="recipe-search"
+          class="search-input"
+          placeholder="Search recipes or food scraps..."
+        />
+
+        <div class="filter-pills" id="quick-category-filters">
+          <button class="pill active" data-category="all">All</button>
+          <button class="pill" data-category="dish">Dish</button>
+          <button class="pill" data-category="snack">Snack</button>
+          <button class="pill" data-category="drink">Drink</button>
+        </div>
+      </div>
+
+      <div class="active-filter-banner hidden" id="active-filter-banner">
+        <span id="active-filter-text">Showing filtered results</span>
+        <button class="text-btn" id="clear-all-filters-btn">Reset Filters</button>
+      </div>
+
+      <div class="recipe-grid" id="recipe-grid"></div>
+    </section>
+
+    <section id="filter-view" class="view">
+      <header class="view-header">
+        <h2>Filter Recipes</h2>
+        <p>Match recipes to the category, scrap type, or rating you want.</p>
+      </header>
+
+      <div class="filter-panel-card">
+        <div class="filter-group">
+          <label>1. Category (Drink / Snack / Dish)</label>
+          <div class="radio-group" id="adv-category-group">
+            <label><input type="radio" name="advCategory" value="all" checked /> All Types</label>
+            <label><input type="radio" name="advCategory" value="dish" /> Dish</label>
+            <label><input type="radio" name="advCategory" value="snack" /> Snack</label>
+            <label><input type="radio" name="advCategory" value="drink" /> Drink</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>2. Food Scrap Type</label>
+          <select id="adv-scrap-select" class="form-control">
+            <option value="all">Any Food Scrap</option>
+            <option value="peels">Fruit or Vegetable Peels</option>
+            <option value="bread">Stale Bread or Grains</option>
+            <option value="stems">Vegetable Stems or Leaves</option>
+            <option value="coffee">Coffee Grounds or Pulp</option>
+            <option value="other">Other Scraps</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>3. Top Rated</label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="adv-top-dish-only" />
+            Show "Top dish" recipes only (4.5 stars or higher)
+          </label>
+        </div>
+
+        <div class="filter-actions">
+          <button class="primary-btn" id="apply-adv-filter-btn">Apply Filters & View Recipes</button>
+          <button class="secondary-btn" id="reset-adv-filter-btn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="create-view" class="view">
+      <header class="view-header">
+        <h2>Create New Recipe</h2>
+        <p>Add your own scrap recipe with ingredients, steps, safety care, and aftercare.</p>
+      </header>
+
+      <form id="create-recipe-form" class="create-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-title">Dish or Drink Name *</label>
+            <input type="text" id="new-title" class="form-control" placeholder="Example: Crispy Potato Skin Chips" required />
+          </div>
+
+          <div class="form-group">
+            <label for="new-category">Category *</label>
+            <select id="new-category" class="form-control" required>
+              <option value="dish">Dish</option>
+              <option value="snack">Snack</option>
+              <option value="drink">Drink</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-scrap-tag">Primary Scrap Type *</label>
+            <select id="new-scrap-tag" class="form-control" required>
+              <option value="peels">Fruit or Vegetable Peels</option>
+              <option value="bread">Stale Bread or Grains</option>
+              <option value="stems">Vegetable Stems or Leaves</option>
+              <option value="coffee">Coffee Grounds or Pulp</option>
+              <option value="other">Other Scraps</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="new-time">Time Needed *</label>
+            <input type="text" id="new-time" class="form-control" placeholder="Example: 20 mins" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="new-image">Image URL (Optional)</label>
+          <input type="url" id="new-image" class="form-control" placeholder="https://example.com/photo.jpg" />
+        </div>
+
+        <div class="form-group">
+          <label for="new-overview">Overview *</label>
+          <textarea id="new-overview" class="form-control" rows="2" placeholder="Short description of what this uses and makes." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="new-ingredients">Ingredients (One per line) *</label>
+          <textarea id="new-ingredients" class="form-control" rows="4" placeholder="2 cups washed potato peels&#10;1 tbsp oil&#10;1/2 tsp salt" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="new-steps">Step-by-Step Process (One step per line) *</label>
+          <textarea id="new-steps" class="form-control" rows="5" placeholder="Wash and dry the peels.&#10;Toss with oil and salt.&#10;Bake until crisp." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-safety">Safety Care *</label>
+            <textarea id="new-safety" class="form-control" rows="3" placeholder="Washing, mold checks, heat safety, or allergens." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="new-aftercare">Aftercare *</label>
+            <textarea id="new-aftercare" class="form-control" rows="3" placeholder="Storage tips and how to compost leftover scraps." required></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="new-source">Source / Credit (Optional)</label>
+          <input type="text" id="new-source" class="form-control" placeholder="Example: Family recipe or link" />
+        </div>
+
+        <button type="submit" class="primary-btn large-btn">Publish Recipe</button>
+      </form>
+    </section>
+
+    <section id="about-view" class="view">
+      <header class="view-header">
+        <h2>About TIRADOR</h2>
+        <p>Sustainable Food Waste Upcycling and Recipe-Sharing Platform (SDG 12)</p>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Meaning of TIRADOR</h3>
+          <p>
+            TIRADOR comes from <strong>"tirador ng mga tira-tira"</strong>, which means someone who takes care of and uses up leftovers. With the tagline <strong>"From Earth, For Earth"</strong>, the site turns food scraps into meals, snacks, and drinks instead of letting them rot in landfills.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>Research Goals (Proposal No. 3)</h3>
+          <ul class="milestone-list">
+            <li>Searchable recipe list grouped by food waste items.</li>
+            <li>Community publishing for home cooks to share scrap recipes.</li>
+            <li>Practical food safety and organic waste handling guides.</li>
+          </ul>
+        </div>
+
+        <div class="about-card full-span">
+          <h3>Badge Progress (Every 5 Dishes)</h3>
+          <p>Finish all steps in a recipe and click <strong>Finish!</strong> to level up your badge:</p>
+          <ul class="milestone-list inline-milestones">
+            <li><strong>0 to 4 dishes:</strong> recycling beginner</li>
+            <li><strong>5 to 9 dishes:</strong> kitchen masters</li>
+            <li><strong>10 to 14 dishes:</strong> ultimate scrap chef</li>
+            <li><strong>15+ dishes:</strong> eco-world megamind</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop hidden" id="recipe-modal">
+    <div class="modal-window">
+      <button class="modal-close" id="close-modal-btn" aria-label="Close modal">X</button>
+
+      <div class="modal-hero">
+        <img id="modal-img" src="" alt="Recipe image" />
+        <div class="modal-hero-info">
+          <div class="modal-badges">
+            <span class="tag" id="modal-category">Category</span>
+            <span class="tag" id="modal-time">Time</span>
+            <span class="top-dish-pill hidden" id="modal-top-badge">Top dish</span>
+          </div>
+          <h2 id="modal-title">Dish Name</h2>
+          <p id="modal-overview">Overview text</p>
+          <div class="modal-rating-summary" id="modal-rating-summary">0.0 (0 reviews)</div>
+        </div>
+      </div>
+
+      <div class="prep-grid">
+        <div class="prep-box">
+          <h4>Ingredients</h4>
+          <ul id="modal-ingredients"></ul>
+        </div>
+        <div class="prep-box safety-box">
+          <h4>Safety Care</h4>
+          <p id="modal-safety"></p>
+        </div>
+        <div class="prep-box aftercare-box">
+          <h4>Aftercare</h4>
+          <p id="modal-aftercare"></p>
+        </div>
+      </div>
+
+      <div class="source-bar" id="modal-source-bar">
+        <strong>Source:</strong> <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer">Reference</a>
+      </div>
+
+      <div class="steps-section">
+        <div class="steps-header">
+          <h4>Step-by-Step Progress</h4>
+          <span id="step-progress-text">0 / 0 Steps Completed</span>
+        </div>
+        <div class="step-progress-bar">
+          <div class="step-progress-fill" id="step-progress-fill"></div>
+        </div>
+
+        <div class="step-list" id="modal-steps-list"></div>
+
+        <div class="finish-wrapper">
+          <button class="finish-btn" id="finish-recipe-btn" disabled>Finish!</button>
+          <p class="finish-hint" id="finish-hint">Check off all steps above to enable Finish!</p>
+        </div>
+      </div>
+
+      <hr class="modal-divider" />
+
+      <div class="reviews-section">
+        <h4>Reviews</h4>
+
+        <form id="review-form" class="review-form">
+          <div class="review-form-row">
+            <input type="text" id="reviewer-name" class="form-control" placeholder="Your Name" required />
+            <select id="review-stars" class="form-control" required>
+              <option value="5">5 stars (5/5)</option>
+              <option value="4">4 stars (4/5)</option>
+              <option value="3">3 stars (3/5)</option>
+              <option value="2">2 stars (2/5)</option>
+              <option value="1">1 star (1/5)</option>
+            </select>
+          </div>
+          <textarea id="review-comment" class="form-control" rows="2" placeholder="Write a quick review..." required></textarea>
+          <button type="submit" class="primary-btn">Post Review</button>
+        </form>
+
+        <div class="reviews-list" id="modal-reviews-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast-notification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
